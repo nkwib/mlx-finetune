@@ -1,0 +1,53 @@
+# LoRA Fine-Tuning Configuration for MLX-LM
+# ==========================================
+
+# Model (can be overridden by CLI)
+model: "mlx-community/Qwen2.5-0.5B-Instruct-4bit"
+
+# Fine-tuning type
+fine_tune_type: "lora"
+
+# LoRA Parameters
+# ---------------
+# The math: output = base(x) + scale * (B @ A @ x)
+# Where A is (input_dim, rank), B is (rank, output_dim)
+#
+# Traditional LoRA uses: scale = alpha / rank
+# If rank=16, alpha=16 → scale=1.0
+# If rank=16, alpha=32 → scale=2.0 (stronger adapter)
+lora_parameters:
+  rank: 16        # Low-rank dimension. Higher = more capacity. Try 8, 16, 32
+  dropout: 0.0    # Dropout on LoRA path (usually 0)
+  scale: 1.0      # = alpha/rank. Scale=1 means alpha=rank
+
+# How many transformer layers to apply LoRA to
+# -1 means all layers, 16 means last 16 layers
+num_layers: -1
+
+# Training Hyperparameters
+# ------------------------
+batch_size: 2             # M1 Pro can handle 2-4 with 512 seq len
+iters: 200                # Start small to verify it works
+learning_rate: 1e-5       # Conservative. LoRA often needs lower LR
+optimizer: "adamw"        # AdamW is standard for transformers
+
+# Gradient accumulation: effective_batch = batch_size * grad_accumulation_steps
+grad_accumulation_steps: 2
+
+# Evaluation & Logging
+val_batches: 25           # Batches for validation (-1 for all)
+steps_per_report: 10      # Log loss every N steps
+steps_per_eval: 50        # Validate every N steps
+save_every: 100           # Checkpoint every N steps
+
+# Sequence length
+max_seq_length: 512       # Truncate longer sequences
+
+# Memory optimization
+grad_checkpoint: true     # Trade compute for memory
+
+# Output
+adapter_path: "outputs/lora_adapters"
+
+# Reproducibility
+seed: 42

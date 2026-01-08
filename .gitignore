@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Model outputs (large files - regenerate with scripts)
+outputs/lora_adapters/
+outputs/fused_model/
+outputs/*.gguf
+
+# Training data (regenerate with 02_prepare_data.py)
+data/*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.ipynb_checkpoints/

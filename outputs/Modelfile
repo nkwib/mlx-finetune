@@ -1,0 +1,17 @@
+FROM ./my-python-coder-q4.gguf
+
+# Parameters
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER stop "<|im_end|>"
+
+# System prompt
+SYSTEM "You are a helpful Python coding assistant. Write clean, concise code."
+
+# Qwen2 chat template
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
